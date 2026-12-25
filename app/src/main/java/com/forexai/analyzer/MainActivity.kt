@@ -143,21 +143,13 @@ class MainActivity : AppCompatActivity() {
             // 4 Chat Terstruktur ke Gemini
             val prompts = listOf(
                 "Chat 1/4 • Struktur Tren Multi-Timeframe" to
-                    "Kamu adalah analis forex profesional. Berdasarkan 3 data Twelve Data berikut, jelaskan arah tren utama di timeframe 10 menit, 1 jam, dan 4 jam secara ringkas.
-
-$contextData",
+                    "Kamu adalah analis forex profesional. Berdasarkan 3 data Twelve Data berikut, jelaskan arah tren utama di timeframe 10 menit, 1 jam, dan 4 jam secara ringkas.\n\n$contextData",
                 "Chat 2/4 • Level Support & Resistance" to
-                    "Dari data 3 timeframe ($pair) berikut, sebutkan area Support dan Resistance kunci serta kondisi momentum saat ini.
-
-$contextData",
+                    "Dari data 3 timeframe ($pair) berikut, sebutkan area Support dan Resistance kunci serta kondisi momentum saat ini.\n\n$contextData",
                 "Chat 3/4 • Skenario Entry, SL & TP" to
-                    "Buatkan 1 skenario trading probabilitas terbaik (BUY / SELL / WAIT) untuk $pair berdasarkan keselarasan 10m, 1h, dan 4h lengkap dengan area Entry, Stop Loss, dan Take Profit.
-
-$contextData",
+                    "Buatkan 1 skenario trading probabilitas terbaik (BUY / SELL / WAIT) untuk $pair berdasarkan keselarasan 10m, 1h, dan 4h lengkap dengan area Entry, Stop Loss, dan Take Profit.\n\n$contextData",
                 "Chat 4/4 • Manajemen Risiko & Ringkasan" to
-                    "Berikan kesimpulan akhir singkat dalam 3 poin (Bias Utama, Peringatan Risiko, Checklist Eksekusi) untuk $pair berdasarkan data:
-
-$contextData"
+                    "Berikan kesimpulan akhir singkat dalam 3 poin (Bias Utama, Peringatan Risiko, Checklist Eksekusi) untuk $pair berdasarkan data:\n\n$contextData"
             )
 
             for ((title, prompt) in prompts) {
@@ -194,12 +186,16 @@ $contextData"
         binding.progressBar.visibility = View.VISIBLE
 
         lifecycleScope.launch {
-            val prompt = "Pertanyaan lanjutan user tentang $pair:
-"$question"
+            val prompt = """
+                Pertanyaan lanjutan user tentang $pair:
+                "$question"
 
-Data Twelve Data terakhir:
-$dataSummary
-Jawab singkat, jelas, dan langsung ke inti."
+                Data Twelve Data terakhir:
+                $dataSummary
+
+                Jawab singkat, jelas, dan langsung ke inti.
+            """.trimIndent()
+
             val res = apiService.askGemini(prefs.geminiKey, prompt)
             addChatBubble("Tanya Lanjutan: $question", res.getOrElse { "Error: ${it.message}" })
             binding.progressBar.visibility = View.GONE
