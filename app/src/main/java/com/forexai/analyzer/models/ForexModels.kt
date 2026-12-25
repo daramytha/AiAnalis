@@ -21,8 +21,10 @@ data class TimeframeData(
 
     fun toSummaryText(): String {
         val dir = if (isBullish) "NAIK (Bullish)" else "TURUN (Bearish)"
-        return "Close: %.5f | Perubahan: %+.3f%% (%s)
-High: %.5f | Low: %.5f | Total Candle: %d".format(
+        return """
+            Close: %.5f | Perubahan: %+.3f%% (%s)
+            High: %.5f | Low: %.5f | Total Candle: %d
+        """.trimIndent().format(
             latestClose, changePercent, dir, highMax, lowMin, candles.size
         )
     }
