@@ -91,7 +91,7 @@ class ApiService {
     suspend fun askGemini(
         apiKey: String,
         prompt: String,
-        model: String = "gemini-2.0-flash"
+        model: String = "gemini-3.5-flash-lite"
     ): Result<String> = withContext(Dispatchers.IO) {
         try {
             val url = "https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent?key=$apiKey"
